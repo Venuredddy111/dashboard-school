@@ -1,43 +1,43 @@
 import { eq } from 'drizzle-orm';
 import { db } from './db.js';
-import { demoUsers } from './schema.js';
+import { departments } from './schema.js';
 
 async function main() {
   try {
     console.log('Performing CRUD operations...');
 
-    // CREATE: Insert a new user
-    const [newUser] = await db
-      .insert(demoUsers)
-      .values({ name: 'Admin User', email: `admin-${Date.now()}@example.com` })
+    // CREATE: Insert a new department
+    const [newDepartment] = await db
+      .insert(departments)
+      .values({ code: `DEMO-${Date.now()}`, name: 'Demo Department', description: 'Created by crud.ts demo' })
       .returning();
 
-    if (!newUser) {
-      throw new Error('Failed to create user');
+    if (!newDepartment) {
+      throw new Error('Failed to create department');
     }
-    
-    console.log('✅ CREATE: New user created:', newUser);
 
-    // READ: Select the user
-    const foundUser = await db.select().from(demoUsers).where(eq(demoUsers.id, newUser.id));
-    console.log('✅ READ: Found user:', foundUser[0]);
+    console.log('✅ CREATE: New department created:', newDepartment);
 
-    // UPDATE: Change the user's name
-    const [updatedUser] = await db
-      .update(demoUsers)
-      .set({ name: 'Super Admin' })
-      .where(eq(demoUsers.id, newUser.id))
+    // READ: Select the department
+    const foundDepartment = await db.select().from(departments).where(eq(departments.id, newDepartment.id));
+    console.log('✅ READ: Found department:', foundDepartment[0]);
+
+    // UPDATE: Change the department's name
+    const [updatedDepartment] = await db
+      .update(departments)
+      .set({ name: 'Updated Demo Department' })
+      .where(eq(departments.id, newDepartment.id))
       .returning();
-    
-    if (!updatedUser) {
-      throw new Error('Failed to update user');
-    }
-    
-    console.log('✅ UPDATE: User updated:', updatedUser);
 
-    // DELETE: Remove the user
-    await db.delete(demoUsers).where(eq(demoUsers.id, newUser.id));
-    console.log('✅ DELETE: User deleted.');
+    if (!updatedDepartment) {
+      throw new Error('Failed to update department');
+    }
+
+    console.log('✅ UPDATE: Department updated:', updatedDepartment);
+
+    // DELETE: Remove the department
+    await db.delete(departments).where(eq(departments.id, newDepartment.id));
+    console.log('✅ DELETE: Department deleted.');
 
     console.log('\nCRUD operations completed successfully.');
   } catch (error) {
