@@ -42,7 +42,8 @@ const deptPattern = `%${String(department).replace(/[%_]/g, '\\$&')}%`;
 
         const subjectsList = await db
         .select({
-            ...getTableColumns(departments)
+            ...getTableColumns(subjects),
+            department : departments.name
         }).from(subjects).leftJoin(departments , eq(subjects.departmentId , departments.id))
         .where(whereClause)
         .orderBy(desc(subjects.createdAt))

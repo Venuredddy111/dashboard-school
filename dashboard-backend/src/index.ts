@@ -2,7 +2,6 @@ import express from 'express';
 import { db } from './db.js';
 import { departments } from './schema.js';
 import subjectsRouter from './routes/subjects.js';
-import router from './routes/subjects.js';
 import cors from 'cors';
 
 
@@ -27,9 +26,6 @@ app.use('/api/subjects' , subjectsRouter)
 app.get('/', (req, res) => {
     res.send('Server is up and running with Neon & Drizzle ORM!');
 });
-
-
-app.use('/subjects', subjectsRouter);
 
 // Start server listening on port 8000 and log the URL
 app.listen(PORT, () => {
